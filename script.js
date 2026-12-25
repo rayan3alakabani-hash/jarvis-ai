@@ -1,53 +1,33 @@
-document.addEventListener("DOMContentLoaded", () => {
+const express = require("express");
+const cors = require("cors");
 
-    // JARVIS SYSTEM
-    const JARVIS = {
-        name: "JARVIS AI",
-        version: "1.0.0",
-        status: "ONLINE",
-        initialized: true
-    };
+const app = express();
+const PORT = process.env.PORT || 3000;
 
-    console.log("JARVIS CENTRAL CORE");
-    console.log("System:", JARVIS.name);
-    console.log("Version:", JARVIS.version);
-    console.log("Status:", JARVIS.status);
+app.use(cors({
+origin: "https://rayan3alakabani-hash.github.io"
+}));
 
-    // SYSTEM STATUS
-    const status = document.querySelector(".topbar .status");
+app.use(express.json());
 
-    if (status) {
-        status.textContent = "● SYSTEM ONLINE";
-    }
+app.get("/", (req, res) => {
+res.json({
+name: "JARVIS AI",
+status: "online",
+message: "JARVIS backend is running."
+});
+});
 
-    // SIDEBAR NAVIGATION
-    const links = document.querySelectorAll("nav a");
+app.get("/api/status", (req, res) => {
+res.json({
+system: "JARVIS AI",
+backend: "online",
+ai_engine: "not_connected",
+store: "not_connected",
+suppliers: "not_connected"
+});
+});
 
-    links.forEach(link => {
-        link.addEventListener("click", event => {
-            event.preventDefault();
-
-            links.forEach(item => {
-                item.classList.remove("active");
-            });
-
-            link.classList.add("active");
-
-            console.log("Selected section:", link.textContent.trim());
-        });
-    });
-
-    // CORE INITIALIZATION
-    const coreStatus = document.querySelector(
-        ".core-display span"
-    );
-
-    if (coreStatus) {
-        coreStatus.textContent = "CENTRAL CORE INITIALIZED";
-    }
-
-    // SYSTEM INITIALIZATION MESSAGE
-    console.log("All dashboard components initialized.");
-    console.log("Awaiting AI integration.");
-
+app.listen(PORT, "0.0.0.0", () => {
+console.log("JARVIS AI running on port ${PORT}");
 });
