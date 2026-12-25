@@ -16,56 +16,150 @@ body {
     background: var(--bg);
     color: var(--text);
     font-family: Arial, sans-serif;
-    min-height: 100vh;
 }
 
-.container {
-    width: 100%;
-    min-height: 100vh;
-    padding: 30px;
-}
-
-header {
+.app {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px;
-    border-bottom: 1px solid #1d2b40;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #0b1220;
+    border-right: 1px solid #1d2b40;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
 }
 
 .logo {
     color: var(--blue);
-    font-size: 28px;
+    font-size: 25px;
     font-weight: bold;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
+    margin-bottom: 55px;
+}
+
+.logo span {
+    color: white;
+}
+
+.menu-title {
+    color: #66758b;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: white;
+    background: #142b48;
+    box-shadow: inset 3px 0 var(--blue);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #1d2b40;
+    padding-top: 25px;
+    font-size: 11px;
+}
+
+.sidebar-bottom span {
+    display: block;
+    color: #36d99a;
+    margin-top: 12px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.topbar p {
+    color: var(--muted);
 }
 
 .status {
     color: #36d99a;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .dashboard {
-    margin-top: 25px;
-    padding: 25px;
     background: var(--panel);
     border: 1px solid #1d2b40;
-    border-radius: 16px;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 20px;
 }
 
-h1 {
-    font-size: 30px;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-}
-
-h2 {
+.dashboard h2 {
     color: var(--blue);
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
-p {
+.dashboard p {
     color: var(--muted);
-    margin-bottom: 12px;
-    line-height: 1.6;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
